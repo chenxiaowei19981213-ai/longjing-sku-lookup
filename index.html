@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#eaf3fa"><title>龙京科技 · SKU 产品查询</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="zxing-browser.min.js"></script><script defer src="app.js"></script>
+</head><body>
+<header class="glass top"><a href="#" class="brand"><img src="../assets/longjing-logo.svg" alt="龙京科技 LONGJING TEC"></a><span class="top-label">仓库 SKU 查询</span><span class="record-count" id="recordCount">正在读取产品库…</span></header>
+<main>
+<section class="lead"><div class="lead-copy"><span class="eyebrow">WAREHOUSE · FBA</span><h1>产品识别</h1><p>扫描或输入标签编号，快速确认商品信息。</p><div class="workflow"><span>01&nbsp; 扫描标签</span><i></i><span>02&nbsp; 核对 SKU</span><i></i><span>03&nbsp; 确认商品</span></div></div><div class="cut-type" aria-hidden="true"><b data-letter="F">F</b><b data-letter="B">B</b><b data-letter="A">A</b></div></section>
+<div class="grid">
+<article class="glass panel"><div class="symbol"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></svg></div><h2>编号查询</h2><form id="search"><label for="query">SKU、FNSKU 或条形码</label><div class="actions"><input id="query" placeholder="输入完整编号或末尾几位" autocomplete="off" required><button class="primary">搜索</button></div></form><p class="hint">支持模糊查询；部分编号结果会标记为“疑似匹配”。</p></article>
+<article class="glass panel"><div class="symbol"><svg viewBox="0 0 24 24"><path d="M3 8V4h4m10 0h4v4m0 8v4h-4M7 20H3v-4M7 8v8m3-8v8m4-8v8m3-8v8"/></svg></div><h2>扫描标签</h2><p>支持商品条码及亚马逊 FNSKU 标签。</p><div class="actions"><button id="camera" class="primary" type="button">打开相机</button><button id="upload" class="secondary" type="button">上传照片</button></div></article>
+</div><p class="feedback" id="searchStatus" role="status"></p><div id="results" class="grid"></div>
+<footer><span>龙京科技 · 仓库 SKU 查询</span><span>产品资料：<b id="footerCount">—</b> 条 listing</span></footer>
+</main>
+<dialog id="scanner" class="glass panel"><div class="dialog-head"><h2>扫描条形码</h2><button class="secondary" id="closeScan" type="button">关闭</button></div><video id="video" muted playsinline></video><p id="scanStatus" role="status">请允许使用相机。</p><button class="secondary" id="scanFile" type="button">拍照或选择照片</button></dialog>
+<input type="file" id="barcodeFile" accept="image/*" hidden><input type="file" id="captureFile" accept="image/*" capture="environment" hidden>
+</body></html>
