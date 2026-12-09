@@ -301,3 +301,16 @@ body:has(#gate:not([hidden])){min-height:100svh;display:grid;grid-template-rows:
 #results .result.region-eu .region-badge{background:#eeecf6;border-color:#d9d5e8;color:#665e8d}
 #results .result.region-uk .region-badge{background:#e8eff5;border-color:#d1dfe9;color:#4d6b84}
 #results .result.region-other .region-badge{background:#edf2f6;border-color:#d8e2ea;color:#5f7588}
+
+
+/* Subtle feedback for every interactive button */
+button{transform-origin:center;transition:transform .13s ease,background-color .16s ease,border-color .16s ease,box-shadow .16s ease}
+button:active:not(:disabled){transform:scale(.965)}
+button.is-button-feedback{animation:button-feedback-press .17s cubic-bezier(.2,.75,.25,1)}
+button.is-complete{border-color:#65ad8f!important;box-shadow:0 0 0 3px #39a67a26!important}
+button.is-error{border-color:#ce7272!important;box-shadow:0 0 0 3px #ce727222!important}
+.feedback-mark{display:inline-flex;align-items:center;justify-content:center;flex:none;width:16px;height:16px;margin-left:7px;border-radius:50%;background:#35a981;color:#fff;font-size:11px;font-weight:800;line-height:1;animation:feedback-mark-in .16s ease-out both}
+button.is-error .feedback-mark{background:#c85f5f}
+@keyframes button-feedback-press{0%{transform:scale(1)}38%{transform:scale(.96)}100%{transform:scale(1)}}
+@keyframes feedback-mark-in{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){button,button.is-button-feedback,.feedback-mark{animation:none!important;transition:none!important}}
