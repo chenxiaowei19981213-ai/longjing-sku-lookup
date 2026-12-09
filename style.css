@@ -286,3 +286,21 @@ body:has(#gate:not([hidden])){min-height:100svh;display:grid;grid-template-rows:
 .login{padding-top:clamp(32px,8vw,54px)}.login-kicker{margin-top:0}.login h1{margin-top:8px}.login-copy{margin-bottom:30px}@media(max-width:480px){.login{padding-top:34px}.login-kicker{margin-top:0}}
 
 @media(max-width:620px){html{scroll-snap-type:y proximity;scroll-padding-block:20px}#results.grid{display:flex;flex-direction:column;gap:14px;padding:14px 12px 42px;overflow:visible}.result{width:100%;transform:scale(.965);opacity:.76;transform-origin:center;transition:transform .22s cubic-bezier(.2,.72,.25,1),opacity .22s ease,box-shadow .22s ease;scroll-snap-align:center;scroll-snap-stop:normal;will-change:transform,opacity}.result.is-focused{transform:scale(1);opacity:1;box-shadow:0 18px 42px #153c5d20,inset 0 1px 0 #fff}.result.is-focused .result-badges{transform:translateY(0)}#results .result:not(.is-focused){filter:none}}@media(prefers-reduced-motion:reduce){.result{transition:none!important}}
+
+
+/* Refined warehouse card snap and drawn timeline */
+.result { position: relative; }
+.result .card-timeline { display:none; }
+.result-content { min-width:0; }
+@media(max-width:620px){
+  #results.grid { gap:16px; padding:14px 12px 42px; overflow:visible; }
+  .result { width:100%; scroll-snap-align:center; scroll-snap-stop:always; transform:scale(.965); opacity:.74; transform-origin:center; transition:transform 280ms cubic-bezier(.2,.72,.25,1),opacity 280ms ease,box-shadow 280ms ease; }
+  .result.is-focused { transform:scale(1); opacity:1; box-shadow:0 18px 42px #153c5d20,inset 0 1px 0 #fff; }
+  .result-content { margin-left:20px; }
+  .result .card-timeline { display:block; position:absolute; left:14px; top:20px; bottom:20px; width:2px; }
+  .result .card-timeline::before { content:""; position:absolute; inset:0; border-radius:2px; background:linear-gradient(#85c1e7,#1b6da9); transform:scaleY(0); transform-origin:center; transition:transform 420ms cubic-bezier(.2,.72,.25,1); }
+  .result .card-timeline::after { content:""; position:absolute; left:-5px; top:50%; width:8px; height:8px; border:2px solid #fff; border-radius:50%; background:#2479b5; box-shadow:0 0 0 3px #2479b522; transform:translateY(-50%) scale(.7); transition:transform 220ms ease,box-shadow 220ms ease; }
+  .result.is-settled .card-timeline::before { transform:scaleY(1); }
+  .result.is-settled .card-timeline::after { transform:translateY(-50%) scale(1); box-shadow:0 0 0 5px #2479b522; }
+}
+@media(prefers-reduced-motion:reduce){.result,.result .card-timeline::before,.result .card-timeline::after{transition:none!important}}
