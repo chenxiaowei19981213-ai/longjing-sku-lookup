@@ -26,6 +26,32 @@
 <article class="glass panel"><div class="symbol"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></svg></div><h2>编号查询</h2><form id="search"><label for="query">SKU、FNSKU 或条形码</label><div class="actions"><input id="query" placeholder="输入完整编号或末尾几位" autocomplete="off" required><button class="primary">搜索</button></div><button class="clear-query" id="clearQuery" type="button" hidden>清空，查询下一款 ×</button></form><p class="hint" id="queryHint">支持模糊查询；部分编号结果会标记为“疑似匹配”。</p></article>
 <article class="glass panel"><div class="symbol"><svg viewBox="0 0 24 24"><path d="M3 8V4h4m10 0h4v4m0 8v4h-4M7 20H3v-4M7 8v8m3-8v8m4-8v8m3-8v8"/></svg></div><h2>扫描标签</h2><p>支持商品条码及亚马逊 FNSKU 标签。</p><div class="actions"><button id="camera" class="primary" type="button">打开相机</button><button id="upload" class="secondary" type="button">上传照片</button></div></article>
 </div><section class="recent glass" id="recentSection" hidden><div class="recent-head"><span>最近查询 <small>仅保存在本设备</small></span><button class="quiet" id="clearRecent" type="button">清空</button></div><div id="recentList" class="recent-list"></div></section><div class="result-heading" id="resultHeading" hidden><div><span class="eyebrow">SEARCH RESULTS</span><h2>查询结果</h2></div><button id="scanAgain" class="primary" type="button">继续扫码 →</button></div><p class="feedback" id="searchStatus" role="status" tabindex="-1"></p><div id="results" class="grid"></div>
+<section class="glass packing-panel" id="packingPanel" aria-labelledby="packingTitle">
+  <div class="packing-head">
+    <div><span class="eyebrow">PHONE PACKING LIST</span><h2 id="packingTitle">装箱记录</h2><p class="packing-note">保存在这台手机；不会自动清空。删除纸箱或商品时会由你手动操作。</p></div>
+    <div class="packing-head-actions"><button id="newBox" class="primary" type="button">＋ 新建纸箱</button><button id="resetPacking" class="secondary" type="button" hidden>清空本批</button></div>
+  </div>
+  <div id="packingEmpty" class="packing-empty" hidden>还没有装箱记录。扫码后点“加入当前纸箱”，会自动创建“纸箱1”；也可以先新建纸箱。</div>
+  <div id="boxTabs" class="box-tabs" aria-label="选择纸箱"></div>
+  <div id="activeBoxArea" hidden>
+    <div class="box-name-row">
+      <label class="box-name-label" for="activeBoxName">纸箱名称<input id="activeBoxName" maxlength="30" placeholder="例如：纸箱1"></label>
+      <button id="deleteActiveBox" class="danger-button" type="button">删除此箱</button>
+    </div>
+    <div class="box-summary" id="boxSummary"></div>
+    <div class="packing-section-title"><h3>尺寸与重量</h3><span>填写厘米、公斤，自动换算</span></div>
+    <div class="packing-measures">
+      <label class="measure-field">长 <span class="measure-unit">cm</span><input id="boxLength" data-box-measure="lengthCm" type="number" min="0" step="0.1" inputmode="decimal" placeholder="长度"><small id="lengthInches">— in</small></label>
+      <label class="measure-field">宽 <span class="measure-unit">cm</span><input id="boxWidth" data-box-measure="widthCm" type="number" min="0" step="0.1" inputmode="decimal" placeholder="宽度"><small id="widthInches">— in</small></label>
+      <label class="measure-field">高 <span class="measure-unit">cm</span><input id="boxHeight" data-box-measure="heightCm" type="number" min="0" step="0.1" inputmode="decimal" placeholder="高度"><small id="heightInches">— in</small></label>
+      <label class="measure-field">重量 <span class="measure-unit">kg</span><input id="boxWeight" data-box-measure="weightKg" type="number" min="0" step="0.01" inputmode="decimal" placeholder="重量"><small id="weightPounds">— lb</small></label>
+    </div>
+    <div class="packing-section-title item-list-title"><h3>箱内产品</h3><span id="packingItemCount">0 件</span></div>
+    <div id="packingItems" class="packing-items"></div>
+  </div>
+  <p id="packingStorageStatus" class="packing-storage-status" role="status"></p>
+</section>
+<aside id="packingDock" class="packing-dock" hidden><button id="openPacking" type="button"><span id="packingDockLabel">装箱记录</span><span class="dock-open-label">查看箱单　›</span></button></aside>
 <footer><span>龙京科技 · 仓库 SKU 查询</span><span>产品资料：<b id="footerCount">—</b> 条 listing</span></footer>
 </main>
 <dialog id="scanner" aria-labelledby="scannerTitle"><div class="scanner-header"><div><span class="scanner-eyebrow">WAREHOUSE · SCANNER</span><h2 id="scannerTitle">扫描商品标签</h2></div><button class="scanner-close" id="closeScan" type="button" aria-label="关闭扫码">×</button></div><div class="scanner-camera"><video id="video" muted playsinline></video><div class="scan-frame" aria-hidden="true"></div></div><div class="scanner-footer"><p id="scanStatus" role="status">请允许使用相机，然后将条形码对准取景框。</p><div class="scanner-actions"><button class="secondary" id="torch" type="button" disabled aria-pressed="false">闪光灯</button><button class="secondary" id="scanFile" type="button">拍照或选择照片</button></div></div></dialog>
