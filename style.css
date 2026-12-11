@@ -376,3 +376,22 @@ button.is-error .feedback-mark{background:#c85f5f}
 .box-name-row .danger-button{justify-self:start}
 }
 @media(prefers-reduced-motion:reduce){.packing-dock,.box-tab{scroll-behavior:auto;transition:none}}
+
+/* Clear scan destination and carton assignment */
+.packing-target-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:16px 0;padding:15px 18px;border:1px solid #bdd9ed;border-radius:18px;background:linear-gradient(110deg,#ffffffed,#e8f5ffed);box-shadow:0 6px 20px #2c659014}
+.packing-target-copy{display:flex;align-items:center;gap:12px;min-width:0}
+.target-dot{width:11px;height:11px;border-radius:50%;background:#28a47c;box-shadow:0 0 0 5px #28a47c1c;flex:none}
+.packing-target-copy strong{display:block;color:#264d6c;font-size:14px}
+.packing-target-copy small{display:block;margin-top:3px;color:#176ba8;font-size:14px;font-weight:700}
+.packing-target-select{display:flex;align-items:center;gap:9px;color:#668198;font-size:13px;white-space:nowrap}
+.packing-target-select select{max-width:210px;border:1px solid #c7dce9;border-radius:11px;background:#fff;color:#1c4d72;padding:9px 30px 9px 11px;font:inherit;font-weight:700}
+.add-to-box{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;padding:13px 15px;border-radius:14px}
+.added-quantity-badge{padding:5px 9px;border:1px solid #ffffff70;border-radius:999px;background:#ffffff24;font-size:12px;white-space:nowrap}
+.box-tabs .box-tab.is-active{outline:3px solid #1769aa22;outline-offset:2px}
+@media(max-width:560px){
+.packing-target-bar{align-items:stretch;flex-direction:column;gap:12px;padding:14px}
+.packing-target-select{justify-content:space-between}
+.packing-target-select select{flex:1;max-width:none}
+.add-to-box{justify-content:space-between;text-align:left;font-size:14px}
+.added-quantity-badge{font-size:11px}
+}
