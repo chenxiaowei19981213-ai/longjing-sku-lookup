@@ -1,0 +1,19 @@
+{
+  "name": "龙京科技 · SKU 产品查询",
+  "short_name": "龙京SKU",
+  "description": "龙京科技仓库产品查询与纸箱装箱记录",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#eaf3fa",
+  "icons": [
+    {
+      "src": "app-icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
