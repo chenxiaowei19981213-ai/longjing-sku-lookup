@@ -401,3 +401,46 @@ button.is-error .feedback-mark{background:#c85f5f}
 .packing-dock.is-drop-target button{animation:carton-drop-target .52s cubic-bezier(.2,.8,.25,1)}
 @keyframes carton-drop-target{0%,100%{box-shadow:0 0 0 0 #54b8e600;transform:scale(1)}38%{box-shadow:0 0 0 8px #54b8e64d;transform:scale(1.025)}72%{box-shadow:0 0 0 3px #54b8e620;transform:scale(.99)}}
 @media(prefers-reduced-motion:reduce){.packing-flight-chip,.packing-dock.is-drop-target button{animation:none!important}}
+
+/* Refined phone packing layout */
+@media(max-width:560px){
+  .packing-panel{padding:18px 13px 24px;margin:16px 0 120px;border-radius:21px}
+  .packing-head{margin-bottom:16px}
+  .packing-head h2{font-size:25px;letter-spacing:.01em}
+  .packing-head p{font-size:13px;line-height:1.55}
+  .packing-head-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .packing-head-actions button{min-height:44px;padding:10px 8px;font-size:13px}
+  .box-tabs{margin:0 -3px 10px;padding:5px 4px 12px;gap:8px;scroll-snap-type:x mandatory}
+  .box-tab{min-height:42px;padding:9px 14px;font-size:13px;scroll-snap-align:start}
+  .box-name-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:9px;margin:8px 0 11px}
+  .box-name-label{font-size:13px;gap:6px}
+  .box-name-label input{min-height:45px;padding:10px 12px;font-size:15px}
+  .box-name-row .danger-button{min-height:44px;padding:9px 11px;font-size:12px;white-space:nowrap}
+  .box-summary{display:flex;align-items:center;justify-content:center;min-height:38px;margin:0 0 19px;padding:8px 12px;border:1px solid #d4e7f4;border-radius:12px;background:#edf7fd;color:#2e6388;font-size:13px;font-weight:700}
+  .packing-section-title{margin:16px 0 10px}
+  .packing-section-title h3{font-size:16px}
+  .packing-section-title span{font-size:11px}
+  .packing-measures{gap:8px}
+  .measure-field{gap:7px 8px;padding:11px;border-radius:14px;font-size:13px}
+  .measure-field input{min-height:44px;padding:9px 10px;border-radius:10px;font-size:15px}
+  .measure-field small{font-size:12px}
+  .item-list-title{margin-top:22px}
+  .packing-item{padding:14px 13px;border-radius:16px;box-shadow:0 4px 13px #2f658510}
+  .packing-item-main h4{margin-bottom:9px;font-size:15px;line-height:1.45}
+  .packing-product-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .packing-product-details span{min-width:0;padding:6px 7px;border:1px solid #e5eef4;border-radius:9px;background:#f7fbfe;color:#637d92;font-size:11px;line-height:1.3;overflow-wrap:anywhere}
+  .packing-item-actions{display:flex;align-items:center;justify-content:flex-start;gap:8px;margin-top:12px;padding-top:11px;border-top:1px solid #e7eff5}
+  .quantity-button{width:44px;height:44px;border-radius:13px;font-size:21px}
+  .item-quantity{min-width:38px;padding:9px 8px;border-radius:10px;background:#edf6fc;font-size:15px}
+  .remove-item{min-height:42px;margin-left:auto;padding:8px 12px;font-size:12px}
+  .packing-storage-status{margin-top:14px;font-size:11px}
+  .packing-dock{bottom:max(10px,env(safe-area-inset-bottom));width:calc(100% - 24px)}
+  .packing-dock button{min-height:52px;padding:12px 15px;border-radius:16px;font-size:13px}
+}
+@media(max-width:370px){
+  .packing-head-actions{grid-template-columns:1fr}
+  .box-name-row{grid-template-columns:minmax(0,1fr)}
+  .box-name-row .danger-button{justify-self:start}
+  .packing-product-details{grid-template-columns:1fr}
+  .packing-section-title span{max-width:52%;text-align:right}
+}
