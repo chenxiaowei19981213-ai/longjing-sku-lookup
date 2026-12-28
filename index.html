@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#eaf3fa"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="龙京SKU"><meta name="mobile-web-app-capable" content="yes"><link rel="icon" type="image/png" href="app-icon-solid-blue-512.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-solid-blue.png"><link rel="manifest" href="manifest.webmanifest?v=solid-blue-20261211-1"><title>龙京科技 · SKU 产品查询</title>
 <link rel="stylesheet" href="style.css?v=20261211-5">
-<script defer src="zxing-browser.min.js"></script><script defer src="app.js?v=20261228-2"></script>
+<script defer src="zxing-browser.min.js"></script><script defer src="app.js?v=20261228-3"></script>
 
 <style>
 .ripple-button{position:relative;overflow:hidden;isolation:isolate;transition:transform .16s ease,box-shadow .2s ease;transform:translateZ(0);will-change:transform}
@@ -52,10 +52,10 @@
   <p id="packingStorageStatus" class="packing-storage-status" role="status"></p>
 </section>
 <section class="glass inventory-panel" id="inventoryPanel" aria-labelledby="inventoryTitle">
-  <div class="inventory-head"><div><span class="eyebrow">STOCK COUNT</span><h2 id="inventoryTitle">货物盘点</h2><p>每扫一件累计一件；相同商品会合并。盘点保存在这台手机的浏览器中。</p></div><button id="downloadInventory" class="primary" type="button">下载盘点表格</button></div>
-  <form id="inventoryForm" class="inventory-form"><label for="inventoryCode">扫描或搜索 SKU / FNSKU</label><div class="actions"><input id="inventoryCode" autocomplete="off" autocapitalize="off" placeholder="扫码后按回车，或输入编号的一部分"><button class="primary" type="submit">计入一件</button></div></form>
+  <div class="inventory-head"><div><span class="eyebrow">STOCK COUNT</span><h2 id="inventoryTitle">货物盘点</h2><p>仅统计美国地区商品条码；相同条码累计数量。记录保存在这台手机的浏览器中。</p></div><button id="downloadInventory" class="primary" type="button">下载盘点表格</button></div>
+  <form id="inventoryForm" class="inventory-form"><label for="inventoryCode">扫描或搜索条码（FNSKU）</label><div class="actions"><input id="inventoryCode" autocomplete="off" autocapitalize="off" placeholder="扫码后按回车，或输入条码的一部分"><button class="primary" type="submit">计入一件</button></div></form>
   <div class="inventory-actions"><button id="inventoryCamera" class="secondary" type="button">相机扫码盘点</button><button id="inventoryPhoto" class="secondary" type="button">拍照识别</button><button id="clearInventory" class="danger-button" type="button">清空盘点</button></div>
-  <p id="inventoryStatus" class="feedback" role="status" aria-live="polite">请扫码或输入编号搜索商品。</p><div id="inventoryCandidates" class="inventory-candidates"></div>
+  <p id="inventoryStatus" class="feedback" role="status" aria-live="polite">请扫描或输入美国地区商品条码。</p><div id="inventoryCandidates" class="inventory-candidates"></div>
   <div id="inventorySummary" class="inventory-summary">0 款商品 · 0 件</div><div id="inventoryItems" class="inventory-items"></div>
 </section>
 <aside id="packingDock" class="packing-dock" hidden><button id="openPacking" type="button"><span id="packingDockLabel">装箱记录</span><span class="dock-open-label">查看箱单　›</span></button></aside>
