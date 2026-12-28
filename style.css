@@ -461,3 +461,10 @@ button.is-error .feedback-mark{background:#c85f5f}
 .inventory-quantity{display:flex;align-items:center;gap:12px;flex:none;font-weight:800}.inventory-quantity span{min-width:2ch;text-align:center}
 .inventory-empty{margin:0;color:#607c92}.inventory-candidates{display:grid;gap:8px}.inventory-choice{text-align:left;padding:12px;border-radius:10px;border:1px solid #b8d7ee;background:#eff8ff;color:#164c75;font-size:15px;cursor:pointer}
 @media(max-width:620px){.inventory-panel{padding:19px 15px;margin:18px 0 120px}.inventory-head button{width:100%}.inventory-form .actions{flex-wrap:wrap}.inventory-form .actions input,.inventory-form .actions button{flex:1 1 100%}.inventory-actions button{flex:1 1 42%}.inventory-actions .danger-button{margin-left:0}.inventory-item{align-items:start;flex-wrap:wrap}.inventory-quantity{margin-left:auto}}
+
+.mode-switch{display:flex;gap:8px;margin:20px 0 18px;padding:7px;border-radius:18px;max-width:480px}
+.mode-switch button{flex:1;min-height:48px;border:0;border-radius:12px;background:transparent;color:#42617d;font:inherit;font-size:16px;font-weight:750;cursor:pointer}
+.mode-switch button[aria-pressed="true"]{background:#176eae;color:#fff;box-shadow:0 5px 13px #1557892b}
+.mode-switch button:focus-visible{outline:3px solid #83c7f0;outline-offset:2px}
+#inventoryView .inventory-panel{margin-top:0}
+@media(max-width:620px){.mode-switch{margin:15px 0 16px;max-width:none}}

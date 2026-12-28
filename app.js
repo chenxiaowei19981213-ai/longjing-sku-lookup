@@ -84,3 +84,9 @@ $('clearInventory').onclick=()=>{if(!inventory.length||!confirm('确定清空全
 function csvCell(value){let s=String(value??'');if(/^[=+@\-\t\r]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}
 $('downloadInventory').onclick=()=>{if(!inventory.length)return;const rows=[['商品名称','条码','数量'],...inventory.map(x=>[inventoryName(x.code),x.code,x.quantity])];const csv='\uFEFF'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='美国地区条码盘点-'+new Date().toISOString().slice(0,10)+'.csv';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);inventoryStatus('盘点表格已开始下载，请在手机“文件”或“下载”中查看。',true)};
 renderInventory();
+
+function showMode(mode,updateUrl=false){const inventoryMode=mode==='inventory';if($('scanner').open)closeScan();$('productView').hidden=inventoryMode;$('inventoryView').hidden=!inventoryMode;$('productMode').setAttribute('aria-pressed',String(!inventoryMode));$('inventoryMode').setAttribute('aria-pressed',String(inventoryMode));if(updateUrl)history.replaceState(null,'',location.pathname+location.search+(inventoryMode?'#inventory':'#product'));window.scrollTo({top:0,behavior:'instant'})}
+$('productMode').onclick=()=>showMode('product',true);
+$('inventoryMode').onclick=()=>showMode('inventory',true);
+window.addEventListener('hashchange',()=>showMode(location.hash==='#inventory'?'inventory':'product'));
+showMode(location.hash==='#inventory'?'inventory':'product');
